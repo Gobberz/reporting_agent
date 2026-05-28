@@ -55,6 +55,28 @@ After running the script, the project contains:
 - `data/monthly_metrics.csv` - aggregated monthly metrics.
 - `reports/final_report.md` - final churn and revenue report.
 
+## Submission Checklist
+
+This repository includes everything requested in the test task:
+
+1. `README.md` - setup, run order, assumptions, metric definitions, and agentic approach.
+2. Solution code:
+   - `generate_data.py`
+   - `reporting_agent.py`
+   - `settings.py`
+3. Synthetic data:
+   - `data/synthetic_user_months.csv`
+   - `data/generation_metadata.json`
+4. Final report:
+   - `reports/final_report.md`
+5. Agentic approach description:
+   - agent role;
+   - agent structure;
+   - where deterministic code calculations are used;
+   - prompts used;
+   - checks, constraints, and guardrails;
+   - why this approach was chosen.
+
 ## Scripts
 
 - `generate_data.py` - creates the input CSV in `data/synthetic_user_months.csv`; every default run creates a new scenario.
@@ -123,8 +145,8 @@ Plans are `basic`, `plus`, and `premium`. Monthly prices are fixed per plan.
 - Once a user churns, they remain inactive for the rest of the 12-month period.
 - Active users can have a failed payment in a month. In that case, `amount_paid=0`, but they are still counted as active.
 - Inactive users always have `payment_status=failed` and `amount_paid=0`.
-- Month 6 has a higher synthetic payment failure rate to test whether the report detects revenue softness.
-- Months 7-8 have higher synthetic churn pressure to create a clear lifecycle churn pattern.
+- Each default generation run creates a different scenario with variable plan mix, churn curve, churn shock month, and payment failure shock month.
+- Scenario parameters are written to `data/generation_metadata.json`.
 
 ## Agentic Approach
 
